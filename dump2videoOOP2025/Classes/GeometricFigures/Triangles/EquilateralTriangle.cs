@@ -4,9 +4,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace dump2videoOOP2025.Classes
+namespace dump2videoOOP2025.Classes.GeometricFigures.Triangles
 {
-    internal class EquilateralTriangle
+    public class EquilateralTriangle : Triangle
     {
+       
     }
 }

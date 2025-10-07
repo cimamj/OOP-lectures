@@ -6,28 +6,26 @@ using System.Threading.Tasks;
 
 namespace dump2videoOOP2025.Classes.GeometricFigures.Triangles
 {
-    internal class Triangle : GeometricFigure
+    public abstract class Triangle : GeometricFigure //doda sam abstract jer nisam dodao implementaciju za getSurface
     {
-        public Coordinate P1 { get; }
-        public Coordinate P2 { get; }
-        public Coordinate P3 { get; }
-        public double side1 { get; }
-        public double side2 { get; }
-        public double side3 { get; }
+   
+   
+        protected double SideA => SideHelper.calculateSide(P1, P2);
 
-        public Triangle(Coordinate p1, Coordinate p2, Coordinate p3)
+        protected double SideB => SideHelper.calculateSide(P2, P3);
+
+        protected double SideC => SideHelper.calculateSide(P3, P1);
+
+        public double CalculatePerimeter()
         {
-            P1 = p1;
-            P2 = p2;
-            P3 = p3;
-            side1 = SideHelper.calculateSide(P1, P2);
-            side2 = SideHelper.calculateSide(P2, P3);
-            side3 = SideHelper.calculateSide(P3, P1);
+            return SideA + SideB + SideC;
         }
 
-        public override double CalculatePerimeter()
+        public virtual double GetSurface()
         {
-            return side1 + side2 + side3;
+            var halfPerimeter = CalculatePerimeter() / 2;
+            var surface =  Math.Sqrt(halfPerimeter*(halfPerimeter-SideA)* (halfPerimeter - SideB)* (halfPerimeter - SideC)); 
+            return surface;
         }
     }
 }
