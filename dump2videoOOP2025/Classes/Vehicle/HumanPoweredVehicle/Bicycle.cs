@@ -9,5 +9,7 @@ namespace dump2videoOOP2025.Classes.Vehicle.HumanPoweredVehicle
     internal class Bicycle : HumanPoweredVehicle
     {
         public Bicycle(int yearOfManufacture) : base(yearOfManufacture) { }
+
+        
     }
 }

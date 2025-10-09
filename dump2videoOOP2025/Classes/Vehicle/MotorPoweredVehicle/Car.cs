@@ -1,4 +1,5 @@
-﻿using System;
+﻿using dump2videoOOP2025.Intefaces;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,9 +7,10 @@ using System.Threading.Tasks;
 
 namespace dump2videoOOP2025.Classes.Vehicle.MotorPoweredVehicle
 {
-    public class Car : MotorPoweredVehicle
+    public class Car : MotorPoweredVehicle, IMoveableOnLand
     {
         public Car(int yearOfManufacture) : base(yearOfManufacture) { }
+        public string CityLocation { get; set; }
         public override bool ChangeOwner(Owner newOwner)
         {
            
@@ -19,7 +21,19 @@ namespace dump2videoOOP2025.Classes.Vehicle.MotorPoweredVehicle
 
             //Owner = newOwner; 
             //return true; nes to pisat nego samo pozovi base
-            return base.ChangeOwner(newOwner);
+            Owner = newOwner;
+            return true;
+        }
+
+        //moras implementirati metodu interfacea i abstract metoda iz abstract klasa
+        public void MoveOnLand(string newCity)
+        {
+            CityLocation = newCity;
+        }
+
+        public override string ToString()
+        {
+            return base.ToString() + $"City location: {CityLocation}";
         }
     }
 }

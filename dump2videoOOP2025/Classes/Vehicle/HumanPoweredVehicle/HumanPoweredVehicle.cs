@@ -6,8 +6,14 @@ using System.Threading.Tasks;
 
 namespace dump2videoOOP2025.Classes.Vehicle.HumanPoweredVehicle
 {
-    public class HumanPoweredVehicle : Vehicle
+    public abstract class HumanPoweredVehicle : Vehicle
     {
         public HumanPoweredVehicle(int yearOfManufacture) : base(yearOfManufacture) { }
+
+        public override bool ChangeOwner(Owner newOwner)
+        {
+            Owner = newOwner;
+            return true;
+        }
     }
 }

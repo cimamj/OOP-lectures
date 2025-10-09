@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace dump2videoOOP2025.Classes.Vehicle
 {
-    public class Vehicle
+    public abstract class Vehicle
     {
         public Guid Id { get; } //guid je unique identifier, veliki random string znakova 
         public string Manufacturer;
@@ -20,10 +20,12 @@ namespace dump2videoOOP2025.Classes.Vehicle
             YearOfManufacture = yearOfManufacture;
         }
 
-        public virtual bool ChangeOwner (Owner newOwner)
+        public abstract bool ChangeOwner(Owner newOwner);
+
+        public override string ToString()
         {
-            Owner = newOwner;
-            return true;
+            return base.ToString() + $"Owner {Owner}\n" + $"Manufacturer {Manufacturer}\n" + $"Model {Model}\n";
         }
+
     }
 }

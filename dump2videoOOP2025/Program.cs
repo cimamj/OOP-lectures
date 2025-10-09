@@ -79,7 +79,7 @@ using dump2videoOOP2025.Enums; //za importanje klase
 
 
 
-var car = new Car(2004)
+var car = new Car(2000)
 {
     Manufacturer = "Renault",
     Model = "Megane",
@@ -91,7 +91,47 @@ var car = new Car(2004)
         DrivingLicenseCategories = new List<DrivingLicenseCategory>() { DrivingLicenseCategory.A , DrivingLicenseCategory.A1, DrivingLicenseCategory.B},
         HasBoatLicense = true,
         IsMilitaryOfficer = true,
-    }
+    },
+    IslandLocation = "Vis"
+
+
+};
+
+
+var boat = new Boat(2004)
+{
+    Manufacturer = "Brod",
+    Model = "Graso 19",
+    Owner = new Owner()
+    {
+        FirstName = "Ivica",
+        LastName = "Mamic",
+        DateOfBirth = DateTime.Now.AddYears(-20),
+        DrivingLicenseCategories = new List<DrivingLicenseCategory>() { DrivingLicenseCategory.A, DrivingLicenseCategory.A1, DrivingLicenseCategory.B },
+        HasBoatLicense = true,
+        IsMilitaryOfficer = false,
+    },
+      IslandLocation = "Vis"
+
+
+};
+
+
+
+var amphibia = new Amphibia(2009)
+{
+    Manufacturer = "Amphibia",
+    Model = "Vojna",
+    Owner = new Owner()
+    {
+        FirstName = "Mile",
+        LastName = "Vukicevic",
+        DateOfBirth = DateTime.Now.AddYears(-20),
+        DrivingLicenseCategories = new List<DrivingLicenseCategory>() { DrivingLicenseCategory.A, DrivingLicenseCategory.A1, DrivingLicenseCategory.B },
+        HasBoatLicense = true,
+        IsMilitaryOfficer = true,
+    },
+    IslandLocation = "Vis"
 
 };
 
@@ -115,7 +155,15 @@ Year of Manufacture: {car.YearOfManufacture}
 Owner: {car.Owner.FirstName} {car.Owner.LastName}
 Is registered: {car.CheckIsRegistered()}
 Is insured: {car.CheckIsInsured()}
-Did car change suceed {didCarChangeSucceed}
+Did car change suceed {didCarChangeSucceed}\n\n
 """);
+Console.WriteLine($"Did insure {car.Insure(5)}\n\n");
 
-Console.WriteLine($"Did insure {car.Insure(5)}");
+car.MoveOnLand("Split");
+boat.MoveOnWater("Brac", "Supetar");
+amphibia.MoveOnWater("Vis", "Komiza");
+Console.WriteLine("Novi ispis\n\n");
+Console.WriteLine(car);
+Console.WriteLine(boat);
+Console.WriteLine(amphibia);
+

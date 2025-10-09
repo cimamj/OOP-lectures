@@ -6,11 +6,11 @@ using System.Threading.Tasks;
 
 namespace dump2videoOOP2025.Classes.Vehicle.MotorPoweredVehicle
 {
-    public class MotorPoweredVehicle : Vehicle
+    public abstract class MotorPoweredVehicle : Vehicle
     {
         public MotorPoweredVehicle(int yearOfManufacture) : base(yearOfManufacture) { }
 
-
+        public string IslandLocation { get; set; } //svi se nalaze na otoku, auto moze i u gradu, a brod u luci
         public DateTime RegistrationEndDate { get; private set; }
         private DateTime _insuranceEndDate;
 
@@ -55,5 +55,7 @@ namespace dump2videoOOP2025.Classes.Vehicle.MotorPoweredVehicle
             }
 
         }
+
+        
     }
 }
