@@ -4,7 +4,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace dump2videoOOP2025.Classes.Vehicle
+namespace dump2videoOOP2025.Classes.Vehicles
+
 {
     public abstract class Vehicle
     {

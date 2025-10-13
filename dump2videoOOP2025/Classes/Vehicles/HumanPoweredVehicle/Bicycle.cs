@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace dump2videoOOP2025.Classes.Vehicle.HumanPoweredVehicle
+namespace dump2videoOOP2025.Classes.Vehicles.HumanPoweredVehicle
 {
     internal class Bicycle : HumanPoweredVehicle
     {

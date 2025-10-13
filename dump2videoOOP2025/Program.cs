@@ -1,6 +1,6 @@
 ﻿//// See https://aka.ms/new-console-template for more information
 using dump2videoOOP2025.Classes;
-using dump2videoOOP2025.Classes.Vehicle.MotorPoweredVehicle; //nije dovoljno samo using classes iako su svi folderi koje koristim unutar toga 
+using dump2videoOOP2025.Classes.Vehicles.MotorPoweredVehicle; //nije dovoljno samo using classes iako su svi folderi koje koristim unutar toga 
 using dump2videoOOP2025.Enums; //za importanje klase
 
 ////Console.WriteLine("Enter coordinates for square:");
@@ -167,3 +167,8 @@ Console.WriteLine(car);
 Console.WriteLine(boat);
 Console.WriteLine(amphibia);
 
+VehicleStore.Add(car);
+VehicleStore.Add(amphibia);
+VehicleStore.Add(boat);
+VehicleStore.MoveAllLandVehiclesToCity("Split");
+VehicleStore.PrintVehicles();
